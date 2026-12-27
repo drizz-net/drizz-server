@@ -10,6 +10,7 @@ This first setup has **no database**. Dummy records live in `db/*.json`. `GET` r
 - Visitors book only those open calendar slots
 - Owner posts medical-advice articles
 - Visitors comment with an email, like, or share an article
+- Visitors register an email so it is stored in JSON
 
 ## Setup
 
@@ -25,7 +26,7 @@ pnpm dev
 - Swagger UI: `http://localhost:4500/docs`
 - OpenAPI JSON: `http://localhost:4500/openapi.json`
 
-Use **Try it out** in Swagger UI to send requests against the running server.
+
 
 ## Data files
 
@@ -37,6 +38,7 @@ Use **Try it out** in Swagger UI to send requests against the running server.
 | `db/comments.json` | Article comments (email required) |
 | `db/likes.json` | One like per email per article |
 | `db/shares.json` | Share events |
+| `db/users.json` | Registered visitor emails |
 
 ## Endpoints
 
@@ -56,6 +58,8 @@ Use **Try it out** in Swagger UI to send requests against the running server.
 | `POST` | `/api/articles/:id/comments` | Yes |
 | `POST` | `/api/articles/:id/likes` | Yes |
 | `POST` | `/api/articles/:id/shares` | Yes |
+| `GET` | `/api/users` | No |
+| `POST` | `/api/users` | Yes — stores a unique email |
 
 ### Set this week's availability
 
@@ -113,6 +117,14 @@ curl -X POST http://localhost:4500/api/articles/art_seed_1/shares \
   -d '{ "email": "jane@example.com" }'
 ```
 
+### Register a user email
+
+```bash
+curl -X POST http://localhost:4500/api/users \
+  -H "Content-Type: application/json" \
+  -d '{ "email": "ada@example.com" }'
+```
+
 ## Scripts
 
 | Script | Purpose |
@@ -122,3 +134,30 @@ curl -X POST http://localhost:4500/api/articles/art_seed_1/shares \
 | `pnpm start` | Run the compiled server |
 | `pnpm test` | Run Jest API tests against a temp copy of `db/` |
 | `pnpm types` | Typecheck without emit |
+
+## Render CD
+
+This repo includes `render.yaml`. Render builds with pnpm, starts `pnpm start`, and checks `/health`.
+
+1. Push this repo to GitHub.
+2. Open [Render](https://dashboard.render.com) and sign in with GitHub.
+3. Click **New > Blueprint**.
+4. Select `drizznet/devops-server`.
+5. Apply the Blueprint. It creates a free web service named `ashlove-api`.
+6. Wait for the first deploy, then open:
+   - `https://<your-service>.onrender.com/health`
+   - `https://<your-service>.onrender.com/docs`
+
+Auto-deploy is set to **After CI Checks Pass**. A merge to `main` deploys only if the GitHub Actions CI jobs succeed.
+
+If you create the service by hand instead of using the Blueprint:
+
+| Setting | Value |
+|---------|--------|
+| Runtime | Node |
+| Build command | `corepack enable && pnpm install --frozen-lockfile && pnpm build` |
+| Start command | `pnpm start` |
+| Health check path | `/health` |
+| Auto-Deploy | After CI Checks Pass |
+
+Free Render sleeps after 15 idle minutes. JSON writes in `db/` can disappear after a restart or new deploy.

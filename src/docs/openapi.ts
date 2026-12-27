@@ -5,7 +5,7 @@ export const openApiSpec = {
     title: "Ashlove Care API",
     version: "0.1.0",
     description:
-      "Small Express API for availability, bookings, and medical-advice articles. GET reads JSON files under `db/`. POST writes those files. Use **Try it out** to send requests against this running server.",
+      "Small Express API for availability, bookings, users, and medical-advice articles. GET reads JSON files under `db/`. POST writes those files. Use **Try it out** to send requests against this running server.",
   },
   servers: [
     {
@@ -18,6 +18,7 @@ export const openApiSpec = {
     { name: "Availability", description: "Owner-set week of bookable slots" },
     { name: "Bookings", description: "Visitor consultation requests" },
     { name: "Articles", description: "Articles, comments, likes, and shares" },
+    { name: "Users", description: "Visitor emails stored in JSON" },
   ],
   paths: {
     "/health": {
@@ -156,6 +157,53 @@ export const openApiSpec = {
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/Booking" },
+              },
+            },
+          },
+          "400": { $ref: "#/components/responses/BadRequest" },
+          "409": { $ref: "#/components/responses/Conflict" },
+        },
+      },
+    },
+    "/api/users": {
+      get: {
+        tags: ["Users"],
+        summary: "List users",
+        operationId: "listUsers",
+        responses: {
+          "200": {
+            description: "All registered user emails",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "array",
+                  items: { $ref: "#/components/schemas/User" },
+                },
+              },
+            },
+          },
+        },
+      },
+      post: {
+        tags: ["Users"],
+        summary: "Register a user email",
+        description: "Writes `db/users.json`. Each email can be stored once.",
+        operationId: "createUser",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: { $ref: "#/components/schemas/CreateUserBody" },
+              example: { email: "jane@example.com" },
+            },
+          },
+        },
+        responses: {
+          "201": {
+            description: "User saved",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/User" },
               },
             },
           },
@@ -553,6 +601,22 @@ export const openApiSpec = {
         ],
       },
       ArticleEngagementBody: {
+        type: "object",
+        required: ["email"],
+        properties: {
+          email: { $ref: "#/components/schemas/Email" },
+        },
+      },
+      User: {
+        type: "object",
+        required: ["id", "email", "createdAt"],
+        properties: {
+          id: { type: "string", example: "usr_seed_1" },
+          email: { $ref: "#/components/schemas/Email" },
+          createdAt: { type: "string", format: "date-time" },
+        },
+      },
+      CreateUserBody: {
         type: "object",
         required: ["email"],
         properties: {

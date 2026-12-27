@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { articleService } from "./article.service";
+import { articleService } from "./article.service.js";
 import type {
   ArticleEngagementBody,
   CreateArticleBody,
   CreateCommentBody,
-} from "./article.types";
+} from "./article.types.js";
 
 export const articleRouter = Router();
 

@@ -1,12 +1,12 @@
-import { AppError } from "../../errors";
-import { readJson, writeJson } from "../../db/json-store";
-import { requireDate, requireTime } from "../../lib/validate";
-import type { Booking } from "../bookings/booking.types";
+import { AppError } from "../../errors.js";
+import { readJson, writeJson } from "../../db/json-store.js";
+import { requireDate, requireTime } from "../../lib/validate.js";
+import type { Booking } from "../bookings/booking.types.js";
 import type {
   Availability,
   OpenSlot,
   SetAvailabilityBody,
-} from "./availability.types";
+} from "./availability.types.js";
 
 function normalizeAvailability(body: SetAvailabilityBody): Availability {
   const weekOf = requireDate(body.weekOf, "weekOf");

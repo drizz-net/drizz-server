@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { bookingService } from "./booking.service";
-import type { CreateBookingBody } from "./booking.types";
+import { bookingService } from "./booking.service.js";
+import type { CreateBookingBody } from "./booking.types.js";
 
 export const bookingRouter = Router();
 

@@ -1,4 +1,4 @@
-import { AppError } from "../errors";
+import { AppError } from "../errors.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

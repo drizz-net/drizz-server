@@ -10,12 +10,13 @@ import express, {
   type Response,
 } from "express";
 import helmet from "helmet";
-import { openApiSpec } from "./docs/openapi";
-import { swaggerRouter } from "./docs/swagger";
-import { AppError } from "./errors";
-import { articleRouter } from "./modules/articles/article.routes";
-import { availabilityRouter } from "./modules/availability/availability.routes";
-import { bookingRouter } from "./modules/bookings/booking.routes";
+import { openApiSpec } from "./docs/openapi.js";
+import { swaggerRouter } from "./docs/swagger.js";
+import { AppError } from "./errors.js";
+import { articleRouter } from "./modules/articles/article.routes.js";
+import { availabilityRouter } from "./modules/availability/availability.routes.js";
+import { bookingRouter } from "./modules/bookings/booking.routes.js";
+import { userRouter } from "./modules/users/user.routes.js";
 
 const PORT = Number(process.env.PORT ?? 4500);
 const corsOrigin = (process.env.CORS_ORIGIN ?? "*")
@@ -58,6 +59,7 @@ export function createApp() {
   app.use("/api/availability", availabilityRouter);
   app.use("/api/bookings", bookingRouter);
   app.use("/api/articles", articleRouter);
+  app.use("/api/users", userRouter);
 
   app.use(
     (

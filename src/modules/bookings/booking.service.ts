@@ -1,8 +1,8 @@
-import { AppError } from "../../errors";
-import { readJson, updateJson } from "../../db/json-store";
-import { newId, requireDate, requireEmail, requireString, requireTime } from "../../lib/validate";
-import { availabilityService } from "../availability/availability.service";
-import type { Booking, CreateBookingBody } from "./booking.types";
+import { AppError } from "../../errors.js";
+import { readJson, updateJson } from "../../db/json-store.js";
+import { newId, requireDate, requireEmail, requireString, requireTime } from "../../lib/validate.js";
+import { availabilityService } from "../availability/availability.service.js";
+import type { Booking, CreateBookingBody } from "./booking.types.js";
 
 export const bookingService = {
   async list(): Promise<Booking[]> {

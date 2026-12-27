@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { availabilityService } from "./availability.service";
-import type { SetAvailabilityBody } from "./availability.types";
+import { availabilityService } from "./availability.service.js";
+import type { SetAvailabilityBody } from "./availability.types.js";
 
 export const availabilityRouter = Router();
 
