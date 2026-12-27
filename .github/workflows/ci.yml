@@ -55,7 +55,7 @@ jobs:
     needs: [test, types]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install pnpm and Node.js
         uses: pnpm/setup@v3

@@ -9,7 +9,7 @@ export const openApiSpec = {
   },
   servers: [
     {
-      url: "http://localhost:4500",
+      url: "/",
       description: "Local development",
     },
   ],
