@@ -120,5 +120,5 @@ curl -X POST http://localhost:4500/api/articles/art_seed_1/shares \
 | `pnpm dev` | Run the API with reload |
 | `pnpm build` | Compile TypeScript to `dist/` |
 | `pnpm start` | Run the compiled server |
-| `pnpm test` | Run API tests against a temp copy of `db/` |
+| `pnpm test` | Run Jest API tests against a temp copy of `db/` |
 | `pnpm types` | Typecheck without emit |

@@ -1,8 +1,7 @@
-import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { after, before, test } from "node:test";
+import { afterAll, beforeAll, expect, test } from "@jest/globals";
 import { fileURLToPath } from "node:url";
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
@@ -14,13 +13,13 @@ let tempDb = "";
 let server: Server;
 let baseUrl = "";
 
-before(async () => {
+beforeAll(async () => {
   tempDb = await mkdtemp(path.join(tmpdir(), "ashlove-db-"));
   await cp(sourceDb, tempDb, { recursive: true });
   process.env.DB_DIR = tempDb;
   process.env.NODE_ENV = "test";
 
-  const { createApp } = await import("../src/server.ts");
+  const { createApp } = await import("../src/server.js");
   const app = createApp();
   server = app.listen(0);
   await new Promise<void>((resolve) => server.once("listening", resolve));
@@ -28,7 +27,7 @@ before(async () => {
   baseUrl = `http://127.0.0.1:${address.port}`;
 });
 
-after(async () => {
+afterAll(async () => {
   await new Promise<void>((resolve, reject) => {
     server.close((error) => (error ? reject(error) : resolve()));
   });
@@ -46,23 +45,23 @@ async function json(pathname: string, init?: RequestInit) {
 
 test("GET /health returns ok", async () => {
   const { response, body } = await json("/health");
-  assert.equal(response.status, 200);
-  assert.equal(body.ok, true);
+  expect(response.status).toBe(200);
+  expect(body.ok).toBe(true);
 });
 
 test("GET /openapi.json returns the OpenAPI spec", async () => {
   const { response, body } = await json("/openapi.json");
-  assert.equal(response.status, 200);
-  assert.equal(body.openapi, "3.0.3");
-  assert.equal(body.info.title, "Ashlove Care API");
-  assert.ok(body.paths["/api/bookings"]);
+  expect(response.status).toBe(200);
+  expect(body.openapi).toBe("3.0.3");
+  expect(body.info.title).toBe("Ashlove Care API");
+  expect(body.paths["/api/bookings"]).toBeDefined();
 });
 
 test("GET /docs serves Swagger UI", async () => {
   const response = await fetch(`${baseUrl}/docs/`);
   const html = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(html, /swagger-ui/i);
+  expect(response.status).toBe(200);
+  expect(html).toMatch(/swagger-ui/i);
 });
 
 test("POST /api/bookings writes a booking when the slot is open", async () => {
@@ -77,14 +76,13 @@ test("POST /api/bookings writes a booking when the slot is open", async () => {
     }),
   });
 
-  assert.equal(response.status, 201);
-  assert.equal(body.email, "jane@example.com");
+  expect(response.status).toBe(201);
+  expect(body.email).toBe("jane@example.com");
 
   const stored = JSON.parse(
     await readFile(path.join(tempDb, "bookings.json"), "utf8"),
   ) as Array<{ email: string }>;
-  assert.equal(
-    stored.some((booking) => booking.email === "jane@example.com"),
+  expect(stored.some((booking) => booking.email === "jane@example.com")).toBe(
     true,
   );
 });
@@ -101,8 +99,8 @@ test("POST /api/bookings rejects a time that is not available", async () => {
     }),
   });
 
-  assert.equal(response.status, 409);
-  assert.match(body.error, /not available/);
+  expect(response.status).toBe(409);
+  expect(body.error).toMatch(/not available/);
 });
 
 test("POST /api/articles/:id/comments writes a comment", async () => {
@@ -115,14 +113,13 @@ test("POST /api/articles/:id/comments writes a comment", async () => {
     }),
   });
 
-  assert.equal(response.status, 201);
-  assert.equal(body.articleId, "art_seed_2");
+  expect(response.status).toBe(201);
+  expect(body.articleId).toBe("art_seed_2");
 
   const stored = JSON.parse(
     await readFile(path.join(tempDb, "comments.json"), "utf8"),
   ) as Array<{ email: string }>;
-  assert.equal(
-    stored.some((comment) => comment.email === "jane@example.com"),
+  expect(stored.some((comment) => comment.email === "jane@example.com")).toBe(
     true,
   );
 });
