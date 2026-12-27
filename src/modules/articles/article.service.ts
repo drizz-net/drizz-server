@@ -1,6 +1,6 @@
-import { AppError } from "../../errors";
-import { readJson, updateJson } from "../../db/json-store";
-import { newId, requireEmail, requireString } from "../../lib/validate";
+import { AppError } from "../../errors.js";
+import { readJson, updateJson } from "../../db/json-store.js";
+import { newId, requireEmail, requireString } from "../../lib/validate.js";
 import type {
   Article,
   ArticleDetail,
@@ -11,7 +11,7 @@ import type {
   CreateCommentBody,
   Like,
   Share,
-} from "./article.types";
+} from "./article.types.js";
 
 async function getArticleOrThrow(id: string): Promise<Article> {
   const articles = await readJson<Article[]>("articles");

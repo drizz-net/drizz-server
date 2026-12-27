@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ashlove-api
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: CORS_ORIGIN
+        value: "*"

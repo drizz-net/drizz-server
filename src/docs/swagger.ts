@@ -1,6 +1,6 @@
 import { Router } from "express";
 import swaggerUi from "swagger-ui-express";
-import { openApiSpec } from "./openapi";
+import { openApiSpec } from "./openapi.js";
 
 export const swaggerRouter = Router();
 

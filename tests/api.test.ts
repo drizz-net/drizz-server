@@ -123,3 +123,28 @@ test("POST /api/articles/:id/comments writes a comment", async () => {
     true,
   );
 });
+
+test("POST /api/users writes a user email to JSON", async () => {
+  const { response, body } = await json("/api/users", {
+    method: "POST",
+    body: JSON.stringify({ email: "ada@example.com" }),
+  });
+
+  expect(response.status).toBe(201);
+  expect(body.email).toBe("ada@example.com");
+
+  const stored = JSON.parse(
+    await readFile(path.join(tempDb, "users.json"), "utf8"),
+  ) as Array<{ email: string }>;
+  expect(stored.some((user) => user.email === "ada@example.com")).toBe(true);
+});
+
+test("POST /api/users rejects a duplicate email", async () => {
+  const { response, body } = await json("/api/users", {
+    method: "POST",
+    body: JSON.stringify({ email: "jane@example.com" }),
+  });
+
+  expect(response.status).toBe(409);
+  expect(body.error).toMatch(/already registered/);
+});
