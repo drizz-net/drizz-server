@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "description": "Ashlove Care API — small Express + TypeScript backend with JSON file storage",
   "type": "module",
-  "packageManager": "pnpm@10.20.0",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "tsx watch --ignore node_modules src/server.ts",
