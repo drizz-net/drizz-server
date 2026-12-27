@@ -1,0 +1,14 @@
+[
+  {
+    "id": "like_seed_1",
+    "articleId": "art_seed_1",
+    "email": "chioma@example.com",
+    "createdAt": "2026-12-21T12:05:00.000Z"
+  },
+  {
+    "id": "like_seed_2",
+    "articleId": "art_seed_2",
+    "email": "tunde@example.com",
+    "createdAt": "2026-12-23T08:30:00.000Z"
+  }
+]

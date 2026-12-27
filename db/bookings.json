@@ -1,0 +1,12 @@
+[
+  {
+    "id": "bkg_seed_1",
+    "name": "Dami A.",
+    "email": "dami@example.com",
+    "date": "2026-12-29",
+    "time": "09:00",
+    "service": "Wellness consultation",
+    "status": "confirmed",
+    "createdAt": "2026-12-26T10:00:00.000Z"
+  }
+]

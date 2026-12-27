@@ -1,0 +1,14 @@
+name: CI
+
+on: 
+  push: 
+    branch: [dev]
+  pull_request: 
+    branch: [main]
+
+job: 
+  test:
+    runs_on: ubuntu_latest
+    step:
+      name: Run all test
+      uses: action/checkout@v4
