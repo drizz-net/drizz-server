@@ -26,7 +26,7 @@ pnpm dev
 - Swagger UI: `http://localhost:4500/docs`
 - OpenAPI JSON: `http://localhost:4500/openapi.json`
 
-Use **Try it out** in Swagger UI to send requests against the running server.
+
 
 ## Data files
 
