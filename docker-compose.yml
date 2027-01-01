@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    container_name: ashlove-api
+    ports:
+      - "4500:4500"
+    environment:
+      PORT: "4500"
+      CORS_ORIGIN: "*"

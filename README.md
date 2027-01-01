@@ -134,6 +134,25 @@ curl -X POST http://localhost:4500/api/users \
 | `pnpm start` | Run the compiled server |
 | `pnpm test` | Run Jest API tests against a temp copy of `db/` |
 | `pnpm types` | Typecheck without emit |
+| `pnpm deploy:local` | Build the Docker image and replace the local container |
+
+## Docker Desktop CD
+
+Use Docker Desktop as a local deploy target. This is the same shape as a remote deploy job: build an image, replace the running container, then check `/health`.
+
+1. Start Docker Desktop.
+2. From the repo root:
+
+```bash
+pnpm deploy:local
+```
+
+3. Open:
+   - API: `http://localhost:4500`
+   - Health: `http://localhost:4500/health`
+   - Docs: `http://localhost:4500/docs`
+
+GitHub-hosted Actions cannot deploy to Docker Desktop on this laptop. The local deploy job runs on your machine. Jenkins can later call the same `pnpm deploy:local` command.
 
 ## Render CD
 
